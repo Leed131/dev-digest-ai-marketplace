@@ -68,6 +68,9 @@ go to **Marketplaces**, select this one and enable auto-update. To set it in a f
 Claude Code checks at a random moment within ten minutes after your first message in an interactive
 session. The new version is active after `/reload-plugins` or in the next session.
 
+A release that reaches people this way changes these files of the plugin: the component itself, `version` in
+`.claude-plugin/plugin.json`, and `CHANGELOG.md`. The tag makes it available to plugins that depend on it.
+
 ## Channels
 
 | Channel | Marketplace name | Add it with | Content |
@@ -114,7 +117,19 @@ claude plugin list --json
 of them, and the way back fails with "installed at an unknown version". If the output says `Skipped`, open the
 folder once in an interactive session and accept the trust question, then run `claude plugin prune --scope project`.
 
-Start a new session and run the smoke eval. The plugins of this marketplace keep no plugin data. What
+In the stable channel, `claude plugin list` shows the dependencies as `1.0.0-<commit>`. That is the same release:
+a session loads them as `1.0.0`.
+
+Then run the smoke eval on the code of the version you went back to. It needs a logged-in Claude Code and costs
+about $0.20:
+
+```bash
+git worktree add ../marketplace-1.0.0 sdd-engineering--v1.0.0
+(cd ../marketplace-1.0.0 && npm run eval -- --runs 1 --case verifier-finds-gap --trust-plugin --max-cost-usd 0.5)
+git worktree remove --force ../marketplace-1.0.0
+```
+
+Start a new session in the project. The plugins of this marketplace keep no plugin data. What
 they wrote into the project (specs, plans, code) is in git; undo it there.
 
 **Return to latest** after the problem is fixed and this sequence was tested:
@@ -123,3 +138,6 @@ they wrote into the project (specs, plans, code) is in git; undo it there.
 claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace-stable --scope project --keep-data --prune -y
 claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project
 ```
+
+The stable marketplace stays in `.claude/settings.json` of the project. That is fine: nothing is installed from
+it, and the next rollback can skip adding it.
