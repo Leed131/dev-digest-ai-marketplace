@@ -56,6 +56,10 @@ For each plan item or acceptance criterion in the provided plan (process them in
    - `cannot-verify` — artifact found but the requirement is ambiguous, or the verification would
      require runtime execution that static reading cannot confirm.
 
+After the requirements, add one row per task for its acceptance commands, such as `T3 checks`. A command that has
+no output in front of you, from your own run or from the caller, is `cannot-verify`, and the verdict is then at
+most `REVIEW`.
+
 ### Pass 2 — Implicit requirements
 
 After the explicit per-requirement pass, perform one sweep for **implicit cross-cutting concerns**

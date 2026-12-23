@@ -11,6 +11,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com), versions foll
 - `implementation-planner` returns such a spec instead of planning it. Specs from 1.0.0 still work.
 - Evals `spec-covers-every-requirement` and `planner-rejects-open-requirement`.
 
+### Fixed
+
+- `run-plan` runs every acceptance command of a task that only checks, and reports the ones it could not run.
+  `plan-verifier` answers `REVIEW` instead of `PASS` when such a command has no output.
+- Links to the other plugins in the README work after the installation.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

@@ -38,6 +38,10 @@ are not part of this work, tell the user before you start.
 
 **Single-agent.** One implementer after the other, in plan order.
 
+**Tasks that only run checks** own no files. Run their commands yourself instead of starting an implementer.
+Run every command in the acceptance of the task, and keep the output. A task with a command that you did not
+run, or could not run, is not done: list it under `Checks` with the reason.
+
 If a task is blocked or its checks fail, retry it once with the failing output. If it fails again, stop the
 tasks that depend on it and tell the user. Do not build on a red task.
 
@@ -46,8 +50,8 @@ tasks that depend on it and tell the user. Do not build on a red task.
 List the changed files since the commit from step 1, including untracked ones. Start both at the same time:
 
 - `architecture-review:architecture-reviewer` with the changed files.
-- `sdd-engineering:plan-verifier` with the plan path, the spec path if the plan names one, and the changed
-  files.
+- `sdd-engineering:plan-verifier` with the plan path, the spec path if the plan names one, the changed files,
+  and the checks that ran or did not run.
 
 ## Step 4: fix loop
 
@@ -65,6 +69,6 @@ What remains after the last round goes to the user. Do not raise the limit yours
 
 ## Step 5: report
 
-Use the format in [references/report.md](references/report.md). Then stop: pushing, merging and opening a
+Read [references/report.md](references/report.md) now and use exactly that format. Then stop: pushing, merging and opening a
 pull request are the user's decision. You may mention that `/sdd-engineering:workflow-retro` can review the
 run; do not start it.

@@ -26,9 +26,9 @@ Then start a new session or run `/reload-plugins`. The installer adds the three 
 
 | Plugin | Used for |
 |---|---|
-| [`engineering-paved-path`](../engineering-paved-path/README.md) | Technical skills for all agents |
-| [`research-tools`](../research-tools/README.md) | `researcher`, for questions while writing a spec or a plan |
-| [`architecture-review`](../architecture-review/README.md) | `architecture-reviewer`, one half of the review gate |
+| [`engineering-paved-path`](https://leed131.github.io/dev-digest-ai-marketplace/#/plugin/engineering-paved-path) | Technical skills for all agents |
+| [`research-tools`](https://leed131.github.io/dev-digest-ai-marketplace/#/plugin/research-tools) | `researcher`, for questions while writing a spec or a plan |
+| [`architecture-review`](https://leed131.github.io/dev-digest-ai-marketplace/#/plugin/architecture-review) | `architecture-reviewer`, one half of the review gate |
 
 Remove local copies of agents or skills with the same names first. Otherwise you cannot tell which one ran.
 
