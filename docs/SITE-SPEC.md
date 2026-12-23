@@ -6,6 +6,8 @@ The CLI installs plugins. The site helps people find one: search everything in t
 documentation, see the dependencies, copy the install command. It is a static site on GitHub Pages, so
 there is no backend, no ratings and no download counters.
 
+The production address is `https://leed131.github.io/dev-digest-ai-marketplace/`.
+
 ## Data
 
 `scripts/build-index.mjs` reads `marketplace.json`, the plugin manifests, READMEs, changelogs,

@@ -37,3 +37,26 @@ jobs:
             claude plugin validate "$(dirname "$(dirname "$manifest")")" || status=1
           done
           exit $status
+
+  site:
+    name: Site build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build the index
+        run: npm run build:index
+      - name: Install
+        run: npm ci
+        working-directory: site
+      - name: Tests
+        run: npm test
+        working-directory: site
+      - name: Type check and build
+        run: npm run build
+        working-directory: site
