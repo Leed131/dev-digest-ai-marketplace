@@ -56,7 +56,7 @@ Write in the language of the request, with these headings:
 <two to four sentences>
 
 ### Findings
-1. **<fact>** `path:42` or [title](url)
+1. **<fact>** `path:42` or [title](url), <date of the page, if it matters>
    > <short quote>
    <what it means for the question, if that is not obvious>
 
