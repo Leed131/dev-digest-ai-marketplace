@@ -1,0 +1,25 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Shared engineering skills for TypeScript web projects: React, testing, Next.js, Fastify, architecture, Drizzle, PostgreSQL, Zod, security and diagrams",
+  "author": {
+    "name": "Leed131",
+    "url": "https://github.com/Leed131"
+  },
+  "homepage": "https://leed131.github.io/dev-digest-ai-marketplace/#/plugin/engineering-paved-path",
+  "repository": "https://github.com/Leed131/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "nextjs",
+    "fastify",
+    "typescript",
+    "postgresql",
+    "drizzle",
+    "zod",
+    "testing",
+    "security",
+    "architecture",
+    "mermaid"
+  ]
+}

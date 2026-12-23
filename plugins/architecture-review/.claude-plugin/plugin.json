@@ -1,0 +1,25 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "A read-only reviewer agent that checks a change against the architecture rules documented in your own repository",
+  "author": {
+    "name": "Leed131",
+    "url": "https://github.com/Leed131"
+  },
+  "homepage": "https://leed131.github.io/dev-digest-ai-marketplace/#/plugin/architecture-review",
+  "repository": "https://github.com/Leed131/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "review",
+    "read-only",
+    "layers",
+    "adr"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
+}
