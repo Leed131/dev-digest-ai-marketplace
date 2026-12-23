@@ -1,0 +1,19 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "A read-only researcher agent that answers questions about a repository or the web, with a source for every claim",
+  "author": {
+    "name": "Leed131",
+    "url": "https://github.com/Leed131"
+  },
+  "homepage": "https://leed131.github.io/dev-digest-ai-marketplace/#/plugin/research-tools",
+  "repository": "https://github.com/Leed131/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "read-only",
+    "evidence",
+    "codebase",
+    "web"
+  ]
+}

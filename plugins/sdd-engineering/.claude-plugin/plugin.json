@@ -1,0 +1,35 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-driven development: write a spec, plan it, implement the plan, and verify the result with independent reviewers",
+  "author": {
+    "name": "Leed131",
+    "url": "https://github.com/Leed131"
+  },
+  "homepage": "https://leed131.github.io/dev-digest-ai-marketplace/#/plugin/sdd-engineering",
+  "repository": "https://github.com/Leed131/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "sdd",
+    "spec",
+    "plan",
+    "workflow",
+    "agents",
+    "acceptance-criteria",
+    "retrospective"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
+}

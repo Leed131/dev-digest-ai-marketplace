@@ -9,7 +9,7 @@ its component names, inputs, output formats and file locations.
 
 | Change | Bump |
 |---|---|
-| Rename or remove a component, change where files are written, drop a required input | Major |
+| Rename or remove a component, change where files are written, require a new input | Major |
 | New component, new optional input, a stricter but compatible rule | Minor |
 | Wording, a fix that brings back documented behavior | Patch |
 
@@ -65,8 +65,8 @@ go to **Marketplaces**, select this one and enable auto-update. To set it in a f
 }
 ```
 
-The update runs after a session starts, so the new version is active after `/reload-plugins` or in the
-next session.
+Claude Code checks at a random moment within ten minutes after your first message in an interactive
+session. The new version is active after `/reload-plugins` or in the next session.
 
 ## Channels
 

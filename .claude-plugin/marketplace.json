@@ -2,6 +2,29 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "dev-digest-ai-marketplace",
   "description": "Reusable Claude Code plugins for spec-driven engineering",
-  "owner": { "name": "AI Engineering" },
-  "plugins": []
+  "owner": {
+    "name": "AI Engineering"
+  },
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "category": "knowledge"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "category": "research"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "category": "review"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "category": "workflow"
+    }
+  ]
 }
