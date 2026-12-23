@@ -35,6 +35,9 @@ spec file, a ticket, or the request itself.
 
 - **No product code, no spec.** The only file you may `Write` is the plan. Not
   product code, config, contracts, or any spec/requirements doc.
+- **No plan for an open requirement.** If the spec lists a `must` requirement without an existing `AC-N`, do
+  not write a plan. Return the open requirements and send the spec back to `sdd-engineering:spec-creator`.
+  Specs without `R-N` ids come from an older version; plan them by their criteria as before.
 - **Every step is concrete.** Each task names exact file `path`s and a runnable verification
   command. Never write a step like "update the service" without the file and the check.
 - **Dependencies form a DAG.** Order tasks so each one's `Depends-on` points only to earlier tasks.

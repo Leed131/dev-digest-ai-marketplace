@@ -42,6 +42,9 @@ spec-creator → spec (WHAT/WHY) → implementation-planner → plan (HOW) → i
   edge case is either covered by an `AC-N` or explicitly recorded as accepted ("accepted: no
   handling"). The `plan-verifier` traces work by `AC-N`, so an uncovered story or a dangling
   edge case is a hole in the spec.
+- **No mandatory requirement without a criterion.** List every requirement as `R-N`, marked `must` or
+  `should`. A spec is not finished while a `must` has no `AC-N`. If you cannot write the criterion, the
+  requirement is a blocking question: ask it, keep the status `draft`, and say which `R-N` is open.
 - **Non-functional criteria are measurable too.** perf / security / a11y go in with a
   concrete threshold (a latency budget, a rate limit, a WCAG level), not "fast" or "secure".
   If you cannot pin a number, raise it as an Open question instead of writing a vague one.
@@ -208,6 +211,10 @@ Supersedes: <link to the spec this replaces, or "none">
 ## User stories
 - As a <role>, I want <capability>, so that <outcome>.
 
+## Requirements
+- R-1 (must): <one thing the user needs> → AC-1, AC-2
+- R-2 (should): <…> → <AC-N, or "no criterion">
+
 ## Acceptance criteria (EARS)
 - AC-1: <one EARS statement>   _(observable: <how this is verified — a behaviour, a test, a result>)_
 - AC-2: <one EARS statement>   _(observable: …)_
@@ -240,6 +247,7 @@ Supersedes: <link to the spec this replaces, or "none">
 Do not finish until every box holds. If one fails, fix the spec or convert the gap into an
 Open question — never ship a spec that fails silently.
 
+- [ ] Every `must` requirement names at least one existing `AC-N`. Otherwise the spec is not finished.
 - [ ] Every user story maps to at least one `AC-N`.
 - [ ] Every `AC-N` is a single EARS statement with an `observable:` verification hint.
 - [ ] Every edge case is covered by an `AC-N` or explicitly marked "accepted".
