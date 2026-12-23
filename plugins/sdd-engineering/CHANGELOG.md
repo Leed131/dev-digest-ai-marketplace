@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com), versions foll
 - Specs list their requirements as `R-N`. `spec-creator` does not finish a spec while a mandatory requirement
   has no acceptance criterion.
 - `implementation-planner` returns such a spec instead of planning it. Specs from 1.0.0 still work.
-- Evals `spec-covers-every-requirement` and `planner-rejects-open-requirement`.
+- Evals `spec-covers-every-requirement`, `planner-rejects-open-requirement` and `verifier-needs-check-output`.
 
 ### Fixed
 
