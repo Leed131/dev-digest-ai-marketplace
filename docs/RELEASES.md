@@ -125,8 +125,8 @@ about $0.20:
 
 ```bash
 git worktree add ../marketplace-1.0.0 sdd-engineering--v1.0.0
-(cd ../marketplace-1.0.0 && npm ci && npm run eval -- --runs 1 --case verifier-finds-gap --trust-plugin --max-cost-usd 0.5)
-git worktree remove ../marketplace-1.0.0
+(cd ../marketplace-1.0.0 && npm run eval -- --runs 1 --case verifier-finds-gap --trust-plugin --max-cost-usd 0.5)
+git worktree remove --force ../marketplace-1.0.0
 ```
 
 Start a new session in the project. The plugins of this marketplace keep no plugin data. What
