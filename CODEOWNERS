@@ -1,0 +1,9 @@
+# A ruleset on main requires a review from the owner of every changed path.
+*                                   @Leed131
+/.claude-plugin/                    @Leed131
+/.github/                           @Leed131
+/scripts/                           @Leed131
+/plugins/engineering-paved-path/    @Leed131
+/plugins/research-tools/            @Leed131
+/plugins/architecture-review/       @Leed131
+/plugins/sdd-engineering/           @Leed131
