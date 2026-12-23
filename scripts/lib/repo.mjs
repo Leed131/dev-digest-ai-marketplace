@@ -24,7 +24,7 @@ export function walk(dir, base = dir) {
   return readdirSync(dir)
     .sort()
     .flatMap((name) => {
-      if (name === 'node_modules' || name === '.git' || name === 'results') return [];
+      if (name === 'node_modules' || name === '.git' || name === 'results' || name === '.cost-runs') return [];
       const path = join(dir, name);
       return statSync(path).isDirectory() ? walk(path, base) : [relative(base, path).split(sep).join('/')];
     });
