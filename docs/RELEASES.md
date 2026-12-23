@@ -104,11 +104,15 @@ git -C ../marketplace-stable push -u origin stable
 **User: switch the project to the stable channel**
 
 ```bash
-claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace --scope project --keep-data
+claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace --scope project --keep-data --prune -y
 claude plugin marketplace add Leed131/dev-digest-ai-marketplace#stable --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace-stable --scope project
 claude plugin list --json
 ```
+
+`--prune` also removes the three dependencies that came with the plugin. Without it, both channels keep a copy
+of them, and the way back fails with "installed at an unknown version". If the output says `Skipped`, open the
+folder once in an interactive session and accept the trust question, then run `claude plugin prune --scope project`.
 
 Start a new session and run the smoke eval. The plugins of this marketplace keep no plugin data. What
 they wrote into the project (specs, plans, code) is in git; undo it there.
@@ -116,6 +120,6 @@ they wrote into the project (specs, plans, code) is in git; undo it there.
 **Return to latest** after the problem is fixed and this sequence was tested:
 
 ```bash
-claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace-stable --scope project --keep-data
+claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace-stable --scope project --keep-data --prune -y
 claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project
 ```

@@ -101,7 +101,7 @@ export const en = {
         title: 'Go back to a stable version',
         text: 'The stable channel is a second marketplace that is pinned to a tested release. Remove the current plugin, then install the stable one.',
         commands: [
-          'claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace',
+          'claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace --prune',
           'claude plugin marketplace add Leed131/dev-digest-ai-marketplace#stable',
           'claude plugin install sdd-engineering@dev-digest-ai-marketplace-stable',
         ],
