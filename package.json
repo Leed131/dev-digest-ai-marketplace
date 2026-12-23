@@ -6,6 +6,7 @@
   "scripts": {
     "check": "node scripts/validate.mjs",
     "test": "node --test scripts/test/*.test.mjs",
+    "eval": "claude plugin eval . --eval-dir plugins --ablation none --scaffold --no-publish --allow-tools Bash Write Edit",
     "build:index": "node scripts/build-index.mjs",
     "dev": "npm run build:index && npm --prefix site run dev",
     "release": "node scripts/release.mjs",

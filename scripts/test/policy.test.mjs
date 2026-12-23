@@ -78,3 +78,9 @@ test('stable channel: pins by tag and commit, highest release by default', () =>
   assert.throws(() => stableMarketplace(marketplace, tags, { a: '9.0.0' }, 'u'), /no release tag a--v9\.0\.0/);
   assert.throws(() => stableMarketplace(marketplace, tags, { c: '1.0.0' }, 'u'), /unknown plugin/);
 });
+
+test('an eval that does not load its plugin is reported', () => {
+  const prompt = { 'plugins/demo/evals/a/prompt.md': '---\ndescription: A\n---\nDo it.\n' };
+  assert.match(fixture(prompt).join('\n'), /must list "\.\.\/\.\."/);
+  assert.deepEqual(fixture({ ...prompt, 'plugins/demo/evals/a/case.yaml': 'name: a\nplugins: ["../.."]\n' }), []);
+});

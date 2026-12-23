@@ -109,6 +109,28 @@ function checkComponents(plugin) {
   });
 }
 
+/** A plugin whose dependencies are not loaded is disabled, and then a negative eval passes for nothing. */
+function checkEvals(plugin, byName) {
+  const needed = new Set();
+  const collect = (name) => {
+    if (needed.has(name) || !byName.has(name)) return;
+    needed.add(name);
+    dependenciesOf(byName.get(name)).forEach((dependency) => collect(dependency.name));
+  };
+  dependenciesOf(plugin).forEach((dependency) => collect(dependency.name));
+  const expected = ['../..', ...[...needed].map((name) => `../../../${name}`)];
+  return plugin.files
+    .filter((file) => /^evals\/[^/]+\/prompt\.md$/.test(file))
+    .flatMap((file) => {
+      const path = file.replace('prompt.md', 'case.yaml');
+      const text = plugin.files.includes(path) ? readFileSync(join(plugin.dir, path), 'utf8') : '';
+      const listed = [...(/^plugins:\s*\[(.*)\]\s*$/m.exec(text)?.[1] ?? '').matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+      return expected
+        .filter((folder) => !listed.includes(folder))
+        .map((folder) => `plugins/${plugin.entry.name}/${path} [eval] must list "${folder}" in plugins`);
+    });
+}
+
 export function validate(root = ROOT) {
   const { plugins } = loadMarketplace(root);
   const byName = new Map(plugins.map((plugin) => [plugin.entry.name, plugin]));
@@ -117,6 +139,7 @@ export function validate(root = ROOT) {
     ...checkDependencies(plugin, byName),
     ...checkComponents(plugin),
     ...checkReferences(plugin, byName),
+    ...checkEvals(plugin, byName),
   ]);
   try {
     releaseOrder(plugins);

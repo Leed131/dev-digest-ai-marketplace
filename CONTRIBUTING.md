@@ -11,7 +11,7 @@ plugins/<plugin>/
 ├── skills/<skill>/SKILL.md          plus references/ and scripts/ of that skill
 ├── agents/<agent>.md
 ├── references/                      files shared by several components of the plugin
-├── evals/<case>/                    prompt.md and graders/*.md
+├── evals/<case>/                    prompt.md, case.yaml and graders/*.md
 ├── README.md                        what it does, how to use it, what it writes
 ├── CHANGELOG.md                     newest version first
 └── COMPATIBILITY.md                 minimum Claude Code version and why
@@ -53,8 +53,13 @@ Behavior evals call the model with your account, so they do not run in CI. Run t
 prompt, and paste the summary into the pull request:
 
 ```bash
-claude plugin eval ./plugins/<plugin> --scaffold --allow-tools Write Edit --no-publish
+npm run eval -- --runs 1                       # all plugins
+npm run eval -- --runs 1 --case zod-question   # one case
 ```
+
+Run them from the repository root like this. `claude plugin eval ./plugins/<plugin>` cannot load the plugins a
+plugin depends on, and Claude Code then disables it. For the same reason, `case.yaml` lists the plugin and all its
+dependencies in `plugins`.
 
 `--scaffold` runs the setup scripts of the cases, so read them first if you did not write them.
 
