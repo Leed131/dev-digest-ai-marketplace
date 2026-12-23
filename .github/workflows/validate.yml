@@ -1,0 +1,39 @@
+name: Validate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harness:
+    name: Harness checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Repository policy
+        run: npm run check
+      - name: Script tests
+        run: npm test
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.357
+      - name: Validate the marketplace
+        run: claude plugin validate .
+      - name: Validate each plugin
+        run: |
+          status=0
+          for manifest in plugins/*/.claude-plugin/plugin.json; do
+            [ -e "$manifest" ] || continue
+            claude plugin validate "$(dirname "$(dirname "$manifest")")" || status=1
+          done
+          exit $status
