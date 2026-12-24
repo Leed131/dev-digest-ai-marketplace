@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkRun, median, readStream, verdict } from '../cost-experiment.mjs';
+import { checkRun, costPerSuccess, median, readStream, verdict } from '../cost-experiment.mjs';
 
 const failed = (files) => checkRun(files).filter((check) => !check.pass).map((check) => check.name);
 
@@ -28,4 +28,11 @@ test('overlapping ranges are noise', () => {
   assert.equal(verdict([3, 4, 5], [1, 2, 2.9]), 'lower');
   assert.equal(verdict([3, 4, 5], [1, 2, 3.1]), 'within noise');
   assert.equal(median([3, 1, 2]), 2);
+});
+
+test('a failed run counts in the cost per success', () => {
+  const runs = [{ costUsd: 1, passed: true }, { costUsd: 2, passed: true }, { costUsd: 3, passed: false }];
+  assert.equal(costPerSuccess(runs), 3);
+  assert.equal(costPerSuccess([{ costUsd: 1, passed: false }]), null);
+  assert.equal(costPerSuccess([{ costUsd: null, passed: true }]), null);
 });

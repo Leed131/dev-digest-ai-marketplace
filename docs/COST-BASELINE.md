@@ -28,6 +28,16 @@ Three runs per variant. All values are medians, except the ranges and the pass r
 | Tool calls | 15 | 12 |
 | Runs passed | 3/3 | 3/3 |
 | Critical failures | 0 | 0 |
+| **Cost per successful workflow, USD** | **0.844** | **0.543** |
+
+Cost per successful workflow is the cost of all runs of a variant divided by the runs that passed the quality gate.
+A failed run would make it higher. The workflow here is spec and plan; implementation and review are not included.
+
+## Quality gate
+
+A run passes only if all critical checks of `scripts/cost-experiment.mjs` pass: the spec and the plan exist, the
+spec covers the empty query, the criteria are numbered, the plan covers every criterion and invents none, and nothing else in the project changed.
+The change is kept only if the pass rate does not drop and the cost ranges do not overlap.
 
 Models: `claude-sonnet-5-5` for the main session, `claude-opus-5-5` for the two agents. Claude Code 2.1.337. The cost is the estimate that Claude Code reports, not an invoice. All six runs together: about 4.16 USD.
 
