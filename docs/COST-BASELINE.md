@@ -28,6 +28,16 @@ Three runs per variant. All values are medians, except the ranges and the pass r
 | Tool calls | 15 | 12 |
 | Runs passed | 3/3 | 3/3 |
 | Critical failures | 0 | 0 |
+| **Cost per successful workflow, USD** | **0.844** | **0.543** |
+
+Cost per successful workflow is the cost of all runs of a variant divided by the runs that passed the quality gate.
+A failed run would make it higher. The workflow here is spec and plan; implementation and review are not included.
+
+## Quality gate
+
+A run passes only if all critical checks of `scripts/cost-experiment.mjs` pass: the spec and the plan exist, the
+spec covers the empty query, the criteria are numbered, the plan covers every criterion and invents none, and nothing else in the project changed.
+The change is kept only if the pass rate does not drop and the cost ranges do not overlap.
 
 Models: `claude-sonnet-5-5` for the main session, `claude-opus-5-5` for the two agents. Claude Code 2.1.337. The cost is the estimate that Claude Code reports, not an invoice. All six runs together: about 4.16 USD.
 
@@ -39,6 +49,9 @@ Models: `claude-sonnet-5-5` for the main session, `claude-opus-5-5` for the two 
 - In the "after" runs no agent loaded a skill at all. The numbers show the saving from not preloading. They do not show that agents load the right skill when a task needs one.
 - The checks are formal: files exist, criteria are numbered and covered by the plan, nothing else changed. They do not compare the depth of the specs and plans.
 - Some shell commands of the agents were denied by the permission settings in five of the six runs, which adds variance.
+- False negatives were not compared. The scenario has no seeded defect, so it cannot show whether the reviewers
+  miss more after the change. The evals `finds-violation` and `verifier-finds-gap` have a seeded defect and pass
+  after the change, one run each, without a "before" run.
 - The implementer and the reviewers changed too, but are not part of this scenario.
 
 ## Repeat it

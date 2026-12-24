@@ -49,6 +49,7 @@ npm --prefix site ci && npm run dev    # catalog on http://localhost:5173
 | [docs/RELEASES.md](docs/RELEASES.md) | You are releasing, updating or rolling back |
 | [docs/SECURITY.md](docs/SECURITY.md) | You found something unsafe, or review a contribution |
 | [docs/SITE-SPEC.md](docs/SITE-SPEC.md) | You are changing the catalog site |
+| [docs/VERIFICATION.md](docs/VERIFICATION.md) | You want to know what was tested on the published releases |
 | [docs/COST-BASELINE.md](docs/COST-BASELINE.md) | You want the measured cost of the workflow |
 
 ## License

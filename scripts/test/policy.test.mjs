@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
+import { missingBumps } from '../check-bumps.mjs';
 import { highestVersion, stableMarketplace } from '../set-stable.mjs';
 import { checkText, validate } from '../validate.mjs';
 
@@ -83,4 +84,17 @@ test('an eval that does not load its plugin is reported', () => {
   const prompt = { 'plugins/demo/evals/a/prompt.md': '---\ndescription: A\n---\nDo it.\n' };
   assert.match(fixture(prompt).join('\n'), /must list "\.\.\/\.\."/);
   assert.deepEqual(fixture({ ...prompt, 'plugins/demo/evals/a/case.yaml': 'name: a\nplugins: ["../.."]\n' }), []);
+});
+
+test('changed files of a released version need a bump', () => {
+  const plugins = [
+    { entry: { name: 'same' }, manifest: { version: '1.0.0' } },
+    { entry: { name: 'changed' }, manifest: { version: '1.0.0' } },
+    { entry: { name: 'bumped' }, manifest: { version: '1.0.1' } },
+  ];
+  const tags = new Set(['same--v1.0.0', 'changed--v1.0.0', 'bumped--v1.0.0']);
+  const changedSince = (tag) => (tag === 'same--v1.0.0' ? [] : ['agents/a.md']);
+  const problems = missingBumps(plugins, tags, changedSince);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /^changed--v1\.0\.0 exists/);
 });

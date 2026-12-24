@@ -6,6 +6,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { ROOT, dependenciesOf, loadMarketplace, releaseOrder } from './lib/repo.mjs';
+import { checkBumps, tagOf } from './check-bumps.mjs';
 import { validate } from './validate.mjs';
 
 const { values, positionals } = parseArgs({
@@ -18,7 +19,6 @@ const fail = (message) => {
   console.error(`release: ${message}`);
   process.exit(1);
 };
-const tagOf = (plugin) => `${plugin.entry.name}--v${plugin.manifest.version}`;
 
 const { problems } = validate();
 if (problems.length) fail(`fix ${problems.length} validation problems first (npm run check)`);
@@ -30,19 +30,11 @@ if (values.push) {
   if (head !== git('rev-parse', 'origin/main')) fail('HEAD is not origin/main; release only merged commits');
 }
 
-const tags = new Set(git('tag', '--list').split('\n'));
+const { tags, problems: unbumped } = checkBumps();
+if (unbumped.length) fail(unbumped.join('\n'));
 const only = positionals[0];
 const all = releaseOrder(loadMarketplace().plugins);
 if (only && !all.some((plugin) => plugin.entry.name === only)) fail(`unknown plugin "${only}"`);
-
-for (const plugin of all) {
-  const tag = tagOf(plugin);
-  if (tags.has(tag)) {
-    // A tag is immutable: changed files without a version bump would never reach users.
-    const changed = git('diff', '--name-only', tag, 'HEAD', '--', `plugins/${plugin.entry.name}`);
-    if (changed) fail(`${tag} exists but its files changed since; bump the version:\n${changed}`);
-  }
-}
 
 const pending = all.filter((plugin) => !tags.has(tagOf(plugin)) && (!only || plugin.entry.name === only));
 if (!pending.length) {

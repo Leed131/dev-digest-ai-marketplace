@@ -101,6 +101,13 @@ export function median(values) {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
+/** Cost of all runs of a variant divided by its passed runs, so a failed run makes the passed ones more expensive. */
+export function costPerSuccess(runs) {
+  const passed = runs.filter((run) => run.passed).length;
+  if (!passed || runs.some((run) => run.costUsd === null)) return null;
+  return runs.reduce((sum, run) => sum + run.costUsd, 0) / passed;
+}
+
 /** A difference counts only if the ranges of the two variants do not overlap. */
 export function verdict(before, after) {
   if (Math.max(...after) < Math.min(...before)) return 'lower';
@@ -149,6 +156,7 @@ function summarize(outDir) {
   const passed = (ref) => runs.filter((run) => run.ref === ref && run.passed).length;
   rows.unshift(['Commit', ...refs.map((ref) => runs.find((run) => run.ref === ref).sha.slice(0, 12))]);
   rows.push(['Runs passed', ...refs.map((ref) => `${passed(ref)}/${of(ref, 'ref').length}`)]);
+  rows.push(['Cost per successful run, USD', ...refs.map((ref) => round(costPerSuccess(runs.filter((run) => run.ref === ref)), 3))]);
   const line = (cells) => `| ${cells.join(' | ')} |`;
   console.log([line(['', ...refs]), line(['---', ...refs.map(() => '---')]), ...rows.map(line)].join('\n'));
   console.log(`\nModels: ${[...new Set(runs.flatMap((run) => run.models))].join(', ')}`);
