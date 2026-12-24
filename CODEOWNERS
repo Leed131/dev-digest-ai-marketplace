@@ -1,4 +1,5 @@
-# A ruleset on main requires a review from the owner of every changed path.
+# GitHub asks the owner of a changed path for a review. It blocks a merge only with a ruleset on main
+# that requires a code owner review; docs/SECURITY.md lists the recommended rulesets.
 *                                   @Leed131
 /.claude-plugin/                    @Leed131
 /.github/                           @Leed131

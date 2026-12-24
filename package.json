@@ -5,6 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "check": "node scripts/validate.mjs",
+    "check:bumps": "node scripts/check-bumps.mjs",
     "test": "node --test scripts/test/*.test.mjs",
     "eval": "claude plugin eval . --eval-dir plugins --ablation none --scaffold --no-publish --allow-tools Bash Write Edit",
     "build:index": "node scripts/build-index.mjs",

@@ -23,6 +23,16 @@ it cannot see what a prompt asks an agent to do.
 2. Compare the `tools` of each agent with its job.
 3. For a skill from another author, check the source, the license and the diff against the original.
 
+A green check is not an approval. The checks find known patterns; the review finds intent.
+
+## Recommended rulesets
+
+Set them in **Settings → Rules → Rulesets**. Files in the repository cannot turn them on.
+
+- `main`: require a pull request and the `Harness checks` and `Site build` checks. With a second maintainer,
+  also require a code owner review; nobody can approve their own pull request.
+- Tags `*--v*`: block updates and deletions, so that a published version cannot change.
+
 ## Reporting a problem
 
 Use **Security → Report a vulnerability** on GitHub. If that is not available, open an issue that says a
@@ -38,5 +48,8 @@ problem exists, without details, and an owner will contact you.
 4. **Tell people** which versions are affected, what the plugin could do, and which command to run:
    `claude plugin update <plugin>@dev-digest-ai-marketplace`, or `claude plugin uninstall` if there is no fix.
 5. **Withdraw a plugin** that cannot be fixed: remove its entry, map its name to `null` in `renames`, and
-   consider `forceRemoveDeletedPlugins`, which uninstalls it from people's machines.
+   consider `forceRemoveDeletedPlugins`, which uninstalls it from people's machines. Uninstalling is not
+   enough if the plugin started something or stored something. List for its users what to remove by hand:
+   hooks it wrote to settings files, background processes and scheduled jobs, MCP servers, and credentials,
+   which also have to be revoked at the service. The plugins here have none of these today.
 6. **Add a check** to `scripts/validate.mjs`, or an eval, that would have caught it.

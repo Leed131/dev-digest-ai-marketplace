@@ -39,6 +39,9 @@ Models: `claude-sonnet-5-5` for the main session, `claude-opus-5-5` for the two 
 - In the "after" runs no agent loaded a skill at all. The numbers show the saving from not preloading. They do not show that agents load the right skill when a task needs one.
 - The checks are formal: files exist, criteria are numbered and covered by the plan, nothing else changed. They do not compare the depth of the specs and plans.
 - Some shell commands of the agents were denied by the permission settings in five of the six runs, which adds variance.
+- False negatives were not compared. The scenario has no seeded defect, so it cannot show whether the reviewers
+  miss more after the change. The evals `finds-violation` and `verifier-finds-gap` have a seeded defect and pass
+  after the change, one run each, without a "before" run.
 - The implementer and the reviewers changed too, but are not part of this scenario.
 
 ## Repeat it

@@ -18,11 +18,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the version check compares with the release tags
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Repository policy
         run: npm run check
+      - name: Version bumps
+        run: npm run check:bumps
       - name: Script tests
         run: npm test
       - name: Install Claude Code

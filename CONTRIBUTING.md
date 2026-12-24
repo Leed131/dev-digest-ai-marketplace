@@ -43,6 +43,7 @@ in the marketplace entry: `plugin.json` and the default folders are the source o
 
 ```bash
 npm run check
+npm run check:bumps    # after git fetch --tags origin
 npm test
 claude plugin validate .
 claude plugin validate ./plugins/<plugin>
