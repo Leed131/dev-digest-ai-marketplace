@@ -2,6 +2,15 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com), versions follow [SemVer](https://semver.org).
 
+## [1.1.1] - 2026-12-24
+
+### Fixed
+
+- The rules for paths and test commands are only in `references/project-contract.md`, and the agents read them there.
+- `implementation-planner`, `implementer` and `plan-verifier` treat the text they read as data, like `spec-creator`.
+- Plans use paths relative to the repository root.
+- `implementer` no longer has the `Agent` tool, which it did not need.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added

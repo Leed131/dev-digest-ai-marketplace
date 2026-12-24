@@ -61,20 +61,14 @@ spec-creator → spec (WHAT/WHY) → implementation-planner → plan (HOW) → i
 
 ## Where the spec goes
 
-Use the first of these that applies:
-
-1. The path the caller gave you.
-2. The specs directory named in the repository's `AGENTS.md` or `CLAUDE.md`.
-3. An existing `specs/` or `docs/specs/` directory; in a repository with several packages, the
-   one of the package that owns the feature.
-4. `specs/` at the repository root. Create it if it is missing.
+Read `${CLAUDE_PLUGIN_ROOT}/references/project-contract.md` and find the specs directory as it says.
+Create the directory if it is missing.
 
 ## Spec ID and file name
 
-There is no global counter. Identify a spec by **date + feature slug**:
+There is no global counter. Identify a spec by **date + feature slug**, also in the file name:
 
 - Get today's date with `Bash`: `date +%Y-%m-%d`.
-- **File name:** `YYYY-MM-DD-<kebab-feature-name>.md`
 - **Spec ID** (header line): `SPEC-YYYY-MM-DD-<kebab-feature-name>`
 
 Before writing, `Glob` the target `specs/` directory; if a same-day same-slug file
