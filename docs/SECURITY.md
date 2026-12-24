@@ -25,9 +25,10 @@ it cannot see what a prompt asks an agent to do.
 
 A green check is not an approval. The checks find known patterns; the review finds intent.
 
-## Recommended rulesets
+## Rulesets
 
-Set them in **Settings → Rules → Rulesets**. Files in the repository cannot turn them on.
+Active since 2026-12-24, nobody bypasses them. They live in **Settings → Rules → Rulesets**, not in the files of the
+repository, so a fork has to set them again.
 
 - `main`: require a pull request and the `Harness checks` and `Site build` checks. With a second maintainer,
   also require a code owner review; nobody can approve their own pull request.

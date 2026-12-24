@@ -1,7 +1,7 @@
 # Project contract
 
-What the workflow needs to know about a repository, and how each component finds it. Every component
-uses the first source that answers, and says in its report which value it used.
+What the workflow needs to know about a repository, and how each component finds it. This is the only place
+with these rules; the agents read it. Use the first source that answers, and say in the report which value you used.
 
 1. The input of the caller.
 2. The repository's instructions: `AGENTS.md` or `CLAUDE.md`, at the root and in the affected module.
