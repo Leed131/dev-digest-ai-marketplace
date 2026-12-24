@@ -91,7 +91,7 @@ export const en = {
       },
       {
         title: 'Update',
-        text: 'First the list of plugins, then the plugin. To do this automatically, open /plugin, choose Marketplaces, and enable auto-update.',
+        text: 'First the list of plugins, then the plugin. To do this automatically, open /plugin, choose Marketplaces, enable auto-update, and start a new session.',
         commands: [
           'claude plugin marketplace update dev-digest-ai-marketplace',
           'claude plugin update sdd-engineering@dev-digest-ai-marketplace',

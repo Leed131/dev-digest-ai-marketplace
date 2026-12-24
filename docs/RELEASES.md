@@ -68,6 +68,10 @@ go to **Marketplaces**, select this one and enable auto-update. To set it in a f
 Claude Code checks at a random moment within ten minutes after your first message in an interactive
 session. The new version is active after `/reload-plugins` or in the next session.
 
+Open a new session after you turn it on. In our test, a session that was already running did not pick up the
+setting, and a new one updated `research-tools` from 1.0.0 to 1.0.1 about eight minutes after the first message.
+There may be no visible notice, so check with `claude plugin list --json`.
+
 A release that reaches people this way changes these files of the plugin: the component itself, `version` in
 `.claude-plugin/plugin.json`, and `CHANGELOG.md`. The tag makes it available to plugins that depend on it.
 
