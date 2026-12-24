@@ -24,5 +24,6 @@ repository, state of lesson 7. The groups are explained in [PLUGIN-GUIDELINES.md
 | `pr-self-review` and the push hook in `settings.json` | Compares DevDigest folders, and a hook that blocks `git push` must be a decision of each project |
 | `settings.json`, `CLAUDE.md`, the README files | Project configuration and documentation |
 
-No MCP server, credential, personal memory or cache was in the folder. `npm run check` looks for credentials and
+The `.mcp.json` next to the folder stays in the project too: an MCP server is never a silent part of a plugin. The
+folder had no credential, personal memory or cache. `npm run check` looks for credentials and
 absolute paths in everything that was taken.
