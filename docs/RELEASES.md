@@ -35,7 +35,7 @@ The script validates the repository, refuses to run on anything but a clean `ori
 dependencies first. For each plugin it calls `claude plugin tag`, which creates `<plugin>--v<version>`.
 Version ranges in `dependencies` resolve against these tags, so their format matters.
 
-Tags are immutable. Protect `*--v*` with a tag ruleset that blocks updates and deletions.
+Tags are immutable. A ruleset on `*--v*` blocks updates and deletions.
 
 ## Update
 
